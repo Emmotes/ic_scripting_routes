@@ -1,4 +1,4 @@
-const vm = 6.501; // prettier-ignore
+const vm = 6.502; // prettier-ignore
 const st = `stacksTab`;
 const ft = `formsTab`;
 const jump = ` checked`;
@@ -28,7 +28,7 @@ const {
 );
 const lsKey_routesSettings = `routesSettings`;
 const stackMult = [1 / 0.968, 1 / 0.96];
-const stackResetLimits = [15, 2500];
+const stackResetLimits = [15, 3000];
 const stackFavourLimits = [0, 308];
 const stackStackMin = 1;
 const stackBrivZoneMin = 1;
