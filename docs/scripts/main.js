@@ -1,4 +1,4 @@
-const vm = 6.503; // prettier-ignore
+const vm = 6.504; // prettier-ignore
 const st = `stacksTab`;
 const ft = `formsTab`;
 const jump = ` checked`;
@@ -1952,8 +1952,7 @@ function getStackBrivZoneValue() {
 }
 
 function setStackBrivZoneValue(val) {
-	if (stackBrivZone.type === `number`) stackBrivZone.value = val;
-	else stackBrivZone.checked = val === `1`;
+	stackBrivZone.checked = val === `1`;
 }
 
 function modifySettings(settings, add, key) {
