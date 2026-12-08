@@ -174,10 +174,10 @@
 		</span>
 		<span class="routesRow">
 			<span class="routesCol6">
-				<label for="stackBrivZone" id="stackBrivZoneLabel">Minimum Zone to Reach Before Leveling Briv:</label>
+				<label for="stackBrivZone" id="stackBrivZoneLabel">Combine Thellora and Briv:</label>
 			</span>
 			<span class="routesCol2">
-				<input type="number" name="stackBrivZone" id="stackBrivZone" value="2" min="1">
+				<input type="checkbox" name="stackBrivZone" id="stackBrivZone">
 			</span>
 		</span>
 		<span class="routesRow">

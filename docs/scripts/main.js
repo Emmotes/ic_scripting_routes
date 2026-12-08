@@ -1,4 +1,4 @@
-const vm = 6.502; // prettier-ignore
+const vm = 6.503; // prettier-ignore
 const st = `stacksTab`;
 const ft = `formsTab`;
 const jump = ` checked`;
@@ -1149,7 +1149,7 @@ function renderResults(inputs, q, e, brivData, routeData, stackData) {
 		if (inputs.numRuns === 1 && !routeSettings.brivMaster[1])
 			resultHtml += `<ul><li class="tinyRedWarning">If you are running with the <code style="font-size:0.95em;color:var(--Soap)">Predict Stacks</code> setting ticked - use ${nf(
 				stackData.thunderStepStacks,
-			)} as your Target Stacks. The Stacks Prediction will be enabled and account for Thunder Step.<br>If you have that setting ticked and therefore Stacks Prediction disabled - you may use ${nf(
+			)} as your Target Stacks. The Stacks Prediction will be enabled and account for Thunder Step.<br>If you have Stacks Prediction disabled - you may use ${nf(
 				stackData.stacks,
 			)}.</li></ul>`;
 	}
@@ -1936,31 +1936,7 @@ function toggleBrivMaster(checked, init = false) {
 
 	routeSettings.brivMaster[1] = checked;
 	modifySettings(settings, checked, routeSettings.brivMaster[0]);
-
-	if (stackBrivZone && stackBrivZoneLabel) {
-		stackBrivZoneLabel.textContent =
-			checked ?
-				`Combine Briv and Thellora:`
-			:	`Minimum area to Reach Before Leveling Briv:`;
-
-		const newType = checked ? `checkbox` : `number`;
-		if (stackBrivZone.type !== newType) {
-			const newValue =
-				stackBrivZone.type === `number` ? stackBrivZone.value === `1`
-				: stackBrivZone.checked ? 1
-				: 2;
-			stackBrivZone.type = newType;
-			if (stackBrivZone.type === `number`) {
-				stackBrivZone.removeAttribute(`checked`);
-				stackBrivZone.value = newValue;
-				stackBrivZone.min = 1;
-			} else {
-				stackBrivZone.checked = newValue;
-				stackBrivZone.removeAttribute(`min`);
-				stackBrivZone.removeAttribute(`value`);
-			}
-		}
-	}
+	
 	if (stackRNGWRLabel)
 		stackRNGWRLabel.innerHTML =
 			checked ? `Using Ellywick Casino:` : `Using RNG Waiting Room:`;
@@ -1972,7 +1948,6 @@ function toggleBrivMaster(checked, init = false) {
 }
 
 function getStackBrivZoneValue() {
-	if (stackBrivZone.type === `number`) return stackBrivZone.value;
 	return stackBrivZone.checked ? `1` : `2`;
 }
 
